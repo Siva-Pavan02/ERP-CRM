@@ -5,7 +5,7 @@
   "main": "dist/server.js",
   "scripts": {
     "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
-    "build": "tsc",
+    "build": "node -e \"const fs=require('fs'); const path=require('path'); console.log('=== BUILD DIAGNOSTIC ==='); console.log('CWD:', process.cwd()); const cfgPath = path.join(__dirname, 'tsconfig.json'); console.log('tsconfig path:', cfgPath); console.log('tsconfig exists:', fs.existsSync(cfgPath)); if (fs.existsSync(cfgPath)) { const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8')); console.log('moduleResolution:', cfg.compilerOptions?.moduleResolution); console.log('Full tsconfig:', JSON.stringify(cfg, null, 2)); } console.log('=== END DIAGNOSTIC ===');\" && tsc",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
