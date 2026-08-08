@@ -5,7 +5,7 @@
   "main": "dist/server.js",
   "scripts": {
     "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
-    "build": "node -e \"const fs=require('fs'); const path=require('path'); console.log('=== BUILD DIAGNOSTIC ==='); console.log('CWD:', process.cwd()); const cfgPath = path.join(__dirname, 'tsconfig.json'); console.log('tsconfig path:', cfgPath); console.log('tsconfig exists:', fs.existsSync(cfgPath)); if (fs.existsSync(cfgPath)) { const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8')); console.log('moduleResolution:', cfg.compilerOptions?.moduleResolution); console.log('Full tsconfig:', JSON.stringify(cfg, null, 2)); } console.log('=== END DIAGNOSTIC ===');\" && tsc",
+    "build": "node -e \"const fs=require('fs'); const path=require('path'); const {execSync}=require('child_process'); console.log('=== BUILD DIAGNOSTIC ==='); console.log('CWD:', process.cwd()); console.log('Node:', process.version); console.log('ExecPath:', process.execPath); try { const tscVersion = execSync('npx tsc --version', {encoding:'utf8'}).trim(); console.log('TSC Version:', tscVersion); } catch(e) { console.log('TSC Version error:', e.message); } try { const tsPath = require.resolve('typescript'); console.log('TS resolve:', tsPath); const ts = require('typescript'); console.log('TS require version:', ts.version); } catch(e) { console.log('TS require error:', e.message); } try { const {stdout} = require('child_process').execSync('npm ls typescript', {encoding:'utf8'}); console.log('npm ls typescript:', stdout.trim()); } catch(e) { console.log('npm ls error:', e.message); } const cfgPath = path.join(__dirname, 'tsconfig.json'); console.log('tsconfig path:', cfgPath); console.log('tsconfig exists:', fs.existsSync(cfgPath)); if (fs.existsSync(cfgPath)) { const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8')); console.log('moduleResolution:', cfg.compilerOptions?.moduleResolution); console.log('Full tsconfig:', JSON.stringify(cfg, null, 2)); } console.log('=== END DIAGNOSTIC ===');\" && tsc",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
@@ -36,7 +36,7 @@
     "supertest": "^7.2.2",
     "ts-node": "^10.9.2",
     "ts-node-dev": "^2.0.0",
-    "typescript": "^5.3.3",
+    "typescript": "5.9.3",
     "vitest": "^1.3.1"
   }
 }
