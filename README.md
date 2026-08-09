@@ -11,6 +11,77 @@ Full-stack enterprise Mini ERP and Customer Relationship Management (CRM) portal
 - **Monorepo Architecture**: Clean separation between `backend/`, `frontend/`, and `postman/`
 
 ---
+## 🌐 Live Demo
+
+### Frontend
+
+https://erp-crm-q835.onrender.com
+
+### Backend API
+
+https://erp-crm-l447.onrender.com
+
+### Backend Health Check
+
+https://erp-crm-l447.onrender.com/health
+
+### Source Code
+
+https://github.com/Siva-Pavan02/ERP-CRM
+
+---
+---
+
+# 🏗️ Architecture
+
+The application follows a monorepo-based full-stack architecture.
+
+```text
+                         ┌──────────────────────────┐
+                         │       React + Vite       │
+                         │        Frontend          │
+                         │                          │
+                         │  UI / Routing / State    │
+                         └────────────┬─────────────┘
+                                      │
+                              REST API + JWT
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │    Node.js + Express      │
+                         │       TypeScript API      │
+                         │                          │
+                         │ Auth / RBAC / Validation  │
+                         │ Business Logic / APIs     │
+                         └────────────┬─────────────┘
+                                      │
+                                  Prisma ORM
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │       PostgreSQL          │
+                         │         Database          │
+                         └──────────────────────────┘
+
+ERP-CRM/
+│
+├── backend/
+│   ├── prisma/
+│   │   ├── migrations/
+│   │   └── schema.prisma
+│   ├── src/
+│   └── tests/
+│
+├── frontend/
+│   └── src/
+│
+├── postman/
+│   ├── mini_erp_crm.postman_collection.json
+│   └── mini_erp_crm.postman_environment.json
+│
+├── package.json
+├── package-lock.json
+└── README.md
 
 ## 🔑 Test Login Credentials
 
@@ -74,6 +145,63 @@ npm run dev:backend
 npm run dev:frontend
 ```
 
+---
+---
+📌 Assumptions & Design Decisions
+The application targets a wholesale/distribution business workflow.
+Confirmed sales challans represent completed stock-out transactions.
+Draft challans do not affect inventory.
+Negative inventory is not permitted.
+Product and customer snapshots preserve historical sales-document information.
+PostgreSQL is used as the relational database.
+JWT is used for stateless API authentication.
+Role-based authorization is enforced on protected operations.
+Advanced ERP capabilities outside the case-study scope are not implemented.
+
+Examples of functionality outside the current scope include:
+
+Full accounting ledger
+Payment reconciliation
+Multi-warehouse transfers
+Purchase order management
+Supplier management
+Advanced financial reporting
+Enterprise audit administration
+⚠️ Known Limitations
+The current deployment uses free-tier hosting, so the backend may experience cold-start delays after periods of inactivity.
+JWT token storage is currently client-side; a production-grade deployment could use secure HttpOnly cookies with an appropriate CSRF strategy.
+Frontend automated test coverage is more limited than backend automated coverage; important frontend workflows have been manually verified.
+The current reporting functionality is based on the operational data available within the application.
+The system is designed for the scope of this case study rather than as a complete enterprise ERP platform.
+🎨 UI/UX
+
+The frontend uses a responsive enterprise-oriented interface designed around:
+
+Clear visual hierarchy
+Consistent spacing
+Responsive layouts
+Reusable cards and tables
+Role-aware navigation
+Mobile navigation
+Loading and error states
+Accessible interactive controls
+Consistent orange and warm neutral visual language
+
+The interface is designed to provide quick access to operational information while keeping common CRM, inventory and sales workflows straightforward.
+
+🔐 Security Considerations
+
+The application implements:
+
+JWT authentication
+Password hashing using bcrypt
+Role-based authorization
+Request validation using Zod
+Protected API routes
+Environment-based secret configuration
+Database-backed authorization
+
+Production secrets and database credentials are not stored in the repository.
 ---
 
 ## 🛡️ Core Business Logic & Stock Engine Rules
